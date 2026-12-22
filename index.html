@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Catchwork: a daily cat and quilt puzzle</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free daily logic puzzle. Tuck one sleeping cat into every row, column and patch of the quilt. Play in your browser or install it and play offline.">
+<meta property="og:title" content="Catchwork">
+<meta property="og:description" content="A new quilt of cats every day. A free daily logic puzzle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xxpacificxx.github.io/catwork-/">
+<meta property="og:image" content="https://xxpacificxx.github.io/catwork-/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#103c46">
+<meta name="apple-mobile-web-app-title" content="Catchwork">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="quilt.css"><link rel="stylesheet" href="site.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17" stroke="#33202b" stroke-width="4" stroke-linecap="round"/></symbol>
+<g id="body">
+<ellipse cx="33" cy="54" rx="27" ry="6" fill="#33202b" opacity=".25"/>
+<path d="M7 45C7 26 22 18 37 20c14 2 21 12 21 23 0 10-9 14-25 14S7 55 7 45Z" fill="var(--f)" stroke="#33202b" stroke-width="2"/>
+<path d="M37 21q3 6 1 10M45 23q3 5 1 9M52 29q1 4-1 7" stroke="var(--m)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M56 42c3 10-10 14-26 12" stroke="#33202b" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M56 42c3 10-10 14-26 12" stroke="var(--m)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<path d="M8 38 7 20l10 6q6-2 11 0l9-6-1 18c0 9-6 13-14 13S8 47 8 38Z" fill="var(--f)" stroke="#33202b" stroke-width="2" stroke-linejoin="round"/>
+<path d="m10 25 5 3-4 4Zm24 0-5 3 4 4Z" fill="#f08c93"/>
+<path d="M22 27v5M17.500 28v3M26.500 28v3" stroke="var(--m)" stroke-width="2.500" stroke-linecap="round"/>
+<ellipse cx="22" cy="44" rx="7" ry="4.500" fill="#fff" opacity=".75"/>
+<path d="m20 41h4l-2 2.500Z" fill="#d9546a"/>
+</g>
+<symbol id="sleep" viewBox="0 0 64 64"><use href="#body"/><path d="M12 37q3 3 6 0M26 37q3 3 6 0M22 43.500q-2 3-4 1M22 43.500q2 3 4 1" stroke="var(--e)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="awake" viewBox="0 0 64 64"><use href="#body"/><g stroke="#33202b" stroke-width="1.500" fill="#fff27a"><circle cx="15" cy="37" r="4"/><circle cx="29" cy="37" r="4"/></g><path d="M15 35v4M29 35v4" stroke="#33202b" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="22" cy="46.500" rx="2" ry="2.500" fill="#33202b"/></symbol>
+</defs></svg>
+<header class="hero">
+<div class="words"><h1><img src="brand/logo.svg" alt="Catchwork" width="360" height="76"></h1>
+<p class="tag">A new quilt of cats every day.</p>
+<p>Tuck one sleeping cat into every row, column and patch, and don't let any of them touch. It's a small logic puzzle for a quiet few minutes.</p>
+<p class="row"><a class="btn main" href="play/">Play today's quilt</a><a class="btn" href="#app">Get the app</a></p></div>
+<a class="bed" href="play/" aria-label="Play today's quilt"><span class="head"><i></i><i></i></span><span class="quilt" id="today"></span></a>
+</header>
+<main>
+<section class="cream"><h2>The rules fit on a pillow</h2>
+<div class="three">
+<figure><div class="quilt" id="rule1"></div><figcaption><b>One cat each</b>Every row, every column and every coloured patch gets exactly one cat.</figcaption></figure>
+<figure><div class="quilt" id="rule2"></div><figcaption><b>Cats need space</b>If two cats touch, even at a corner, they wake up and stare at you.</figcaption></figure>
+<figure><div class="quilt" id="rule3"></div><figcaption><b>Cross squares out</b>A cat rules out its row, its column, its patch and every square it touches. Keep going until one is left.</figcaption></figure>
+</div></section>
+<section class="split"><div><h2>Hints that teach you</h2>
+<p>Every quilt has one solution, and you can always reach it by thinking. When you're stuck, the first hint shows you where to look. The second explains the answer.</p>
+<p class="say" id="say" role="status"></p><p class="row"><button class="btn main" id="show">Show me</button></p></div>
+<div class="quilt" id="hint"></div></section>
+<section class="pink"><h2>Easy on Monday, hard by the weekend</h2>
+<p>Quilts grow from 6×6 to 9×9 over the week. Missed a few? The last seven days are always open.</p>
+<div class="week" id="week"></div></section>
+<section id="app"><div class="app"><img src="brand/icon.svg" alt="" width="200" height="200"><div><h2>Put it on your home screen</h2>
+<p>Catchwork installs straight from this page and works offline. It's free, with no account and no ads, and your progress stays on your device.</p>
+<p class="row"><button class="btn main" id="install" hidden>Install Catchwork</button></p></div></div>
+<dl class="how">
+<div><dt>iPhone and iPad</dt><dd>Open this page in Safari, tap Share, then Add to Home Screen.</dd></div>
+<div><dt>Android</dt><dd>Open this page in Chrome, tap the menu, then Add to Home screen or Install app.</dd></div>
+<div><dt>Windows</dt><dd>Open this page in Edge or Chrome and click the install icon in the address bar.</dd></div>
+<div><dt>Mac</dt><dd>In Safari, choose File, then Add to Dock. In Chrome, use the install icon in the address bar.</dd></div>
+</dl></section>
+</main>
+<footer class="cream"><p><a href="play/">Play</a><a href="brand/">Brand sheet</a><a href="https://github.com/XxPacificxX/catwork-">Source on GitHub</a></p></footer>
+<script src="puzzle.js"></script><script src="site.js"></script>
+</body></html>

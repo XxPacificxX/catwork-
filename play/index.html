@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Catchwork: play</title>
+<meta name="description" content="Play today's Catchwork: tuck one sleeping cat into every row, column and patch of the quilt.">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#103c46">
+<meta name="apple-mobile-web-app-title" content="Catchwork">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="../quilt.css"><link rel="stylesheet" href="game.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17" stroke="#33202b" stroke-width="4" stroke-linecap="round"/></symbol>
+<g id="body">
+<ellipse cx="33" cy="54" rx="27" ry="6" fill="#33202b" opacity=".25"/>
+<path d="M7 45C7 26 22 18 37 20c14 2 21 12 21 23 0 10-9 14-25 14S7 55 7 45Z" fill="var(--f)" stroke="#33202b" stroke-width="2"/>
+<path d="M37 21q3 6 1 10M45 23q3 5 1 9M52 29q1 4-1 7" stroke="var(--m)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M56 42c3 10-10 14-26 12" stroke="#33202b" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M56 42c3 10-10 14-26 12" stroke="var(--m)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+<path d="M8 38 7 20l10 6q6-2 11 0l9-6-1 18c0 9-6 13-14 13S8 47 8 38Z" fill="var(--f)" stroke="#33202b" stroke-width="2" stroke-linejoin="round"/>
+<path d="m10 25 5 3-4 4Zm24 0-5 3 4 4Z" fill="#f08c93"/>
+<path d="M22 27v5M17.500 28v3M26.500 28v3" stroke="var(--m)" stroke-width="2.500" stroke-linecap="round"/>
+<ellipse cx="22" cy="44" rx="7" ry="4.500" fill="#fff" opacity=".75"/>
+<path d="m20 41h4l-2 2.500Z" fill="#d9546a"/>
+</g>
+<symbol id="sleep" viewBox="0 0 64 64"><use href="#body"/><path d="M12 37q3 3 6 0M26 37q3 3 6 0M22 43.500q-2 3-4 1M22 43.500q2 3 4 1" stroke="var(--e)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="awake" viewBox="0 0 64 64"><use href="#body"/><g stroke="#33202b" stroke-width="1.500" fill="#fff27a"><circle cx="15" cy="37" r="4"/><circle cx="29" cy="37" r="4"/></g><path d="M15 35v4M29 35v4" stroke="#33202b" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="22" cy="46.500" rx="2" ry="2.500" fill="#33202b"/></symbol>
+</defs></svg>
+<main>
+<section class="play" id="play" aria-label="Puzzle">
+<div class="info"><span id="name"></span><span id="time">0:00</span></div>
+<div class="bed"><div class="head" aria-hidden="true"><i></i><i></i></div><div id="board" role="group" aria-label="Quilt"></div></div>
+<p id="msg" role="status"></p>
+<div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="hint">Hint</button><button class="btn" id="clear">Clear</button><button class="btn main" id="share" hidden>Copy result</button><button class="btn" id="skip" hidden>Skip lesson</button></div>
+</section>
+<aside>
+<section class="intro"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -36 360 76" role="img" aria-label="Catchwork"><clipPath id="k"><rect width="360" height="40" rx="7"/></clipPath><g clip-path="url(#k)"><rect x="0" y="0" width="40" height="40" fill="#f59a8b"/><rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(0 0)"><path d="M29 13.500A11 11 0 1 0 29 26.500" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="40" y="0" width="40" height="40" fill="#8ec9e8"/><rect x="43" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(40 0)"><path d="M10 31 20 9 30 31M14.500 23.500H25.500" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="80" y="0" width="40" height="40" fill="#f7d774"/><rect x="83" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(80 0)"><path d="M10 10H30M20 10V31" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="120" y="0" width="40" height="40" fill="#a9d68f"/><rect x="123" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(120 0)"><path d="M29 13.500A11 11 0 1 0 29 26.500" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="160" y="0" width="40" height="40" fill="#c9a9e6"/><rect x="163" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(160 0)"><path d="M12 9V31M28 9V31M12 20H28" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="200" y="0" width="40" height="40" fill="#fff0dc"/><rect x="203" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(200 0)"><path d="M8 10 14 30 20 16 26 30 32 10" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="240" y="0" width="40" height="40" fill="#f3aacb"/><rect x="243" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(240 0)"><path d="M9 21 9.500 7.500 16 12Q20 11 24 12L30.500 7.500 31 21C31 28 26 32 20 32S9 28 9 21Z" fill="#33202b" stroke="#33202b" stroke-width="2" stroke-linejoin="round"/><path d="M12.500 21q2.500 3 5 0M22.500 21q2.500 3 5 0M18 26q2 2 4 0" fill="none" stroke="#fff0dc" stroke-width="1.800" stroke-linecap="round"/></g><rect x="280" y="0" width="40" height="40" fill="#5fb8ad"/><rect x="283" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(280 0)"><path d="M13 31V9H21A6.500 6.500 0 0 1 21 22H13M21 22 28 31" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="320" y="0" width="40" height="40" fill="#d5a878"/><rect x="323" y="3" width="34" height="34" rx="2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.500"/><g transform="translate(320 0)"><path d="M13 9V31M28 9 13.500 22M18.500 18 29 31" fill="none" stroke="#33202b" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(292 -43) scale(0.7188)"><ellipse cx="33" cy="54" rx="27" ry="6" fill="#33202b" opacity=".25"/><path d="M7 45C7 26 22 18 37 20c14 2 21 12 21 23 0 10-9 14-25 14S7 55 7 45Z" fill="#f2a14b" stroke="#33202b" stroke-width="2"/><path d="M37 21q3 6 1 10M45 23q3 5 1 9M52 29q1 4-1 7" stroke="#c9682b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 42c3 10-10 14-26 12" stroke="#33202b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M56 42c3 10-10 14-26 12" stroke="#c9682b" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M8 38 7 20l10 6q6-2 11 0l9-6-1 18c0 9-6 13-14 13S8 47 8 38Z" fill="#f2a14b" stroke="#33202b" stroke-width="2" stroke-linejoin="round"/><path d="m10 25 5 3-4 4Zm24 0-5 3 4 4Z" fill="#f08c93"/><path d="M22 27v5M17.500 28v3M26.500 28v3" stroke="#c9682b" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="22" cy="44" rx="7" ry="4.500" fill="#fff" opacity=".75"/><path d="m20 41h4l-2 2.500Z" fill="#d9546a"/><path d="M12 37q3 3 6 0M26 37q3 3 6 0M22 43.500q-2 3-4 1M22 43.500q2 3 4 1" stroke="#33202b" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></h1><p class="tag">A new quilt of cats every day.</p><p>Tuck one cat into every row, column and coloured patch. Cats need space, so no two may touch, even at a corner.</p></section>
+<section><h2>This week's quilts</h2><div id="days"></div></section>
+<section><h2>Practice quilts</h2><p class="row" id="practice" style="margin-top:12px"><button class="btn" data-l="1">Easy</button><button class="btn" data-l="2">Medium</button><button class="btn" data-l="3">Hard</button></p></section>
+<section><h2>Your naps</h2><dl id="stats"></dl></section>
+<section><h2>How to play</h2><ul><li>Tap once for a cross, twice for a cat, three times to empty.</li><li>Drag to cross out several squares.</li><li>A cat that wakes up is breaking a rule.</li><li>Every quilt has exactly one solution, and you never have to guess. Quilts get bigger and harder from Monday to Sunday.</li><li>The first hint shows you where to look. Press again for the answer.</li></ul>
+<p class="row" style="margin:14px 0 6px"><button class="btn" id="teach">Play the lesson</button></p>
+<label for="auto"><input type="checkbox" id="auto">Cross out squares around each cat for me</label></section>
+<section id="get"><h2>Get the app</h2><p id="how"></p><p class="row" style="margin-top:12px"><button class="btn main" id="install" hidden>Install Catchwork</button></p></section>
+<p class="foot"><a href="../">About Catchwork</a></p>
+</aside>
+</main>
+<script src="../puzzle.js"></script>
+<script src="game.js"></script>
+</body></html>

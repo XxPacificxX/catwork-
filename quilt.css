@@ -1,0 +1,5 @@
+/* The nine patches */
+.p0{--c:#f59a8b}.p1{--c:#8ec9e8}.p2{--c:#f7d774}.p3{--c:#a9d68f}.p4{--c:#c9a9e6}.p5{--c:#fff0dc}.p6{--c:#f3aacb}.p7{--c:#5fb8ad}.p8{--c:#d5a878}
+.p0,.p4,.p8{background-image:radial-gradient(#fff6 18%,transparent 20%);background-size:33.3% 33.3%}
+.p1,.p6{background-image:repeating-linear-gradient(45deg,#fff5 0 4px,transparent 4px 12px)}
+.p2,.p7{background-image:linear-gradient(90deg,#fff5 50%,transparent 50%),linear-gradient(#fff5 50%,transparent 50%);background-size:50% 50%}
